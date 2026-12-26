@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Expense Tracker | Dashboard</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <!-- Notification Container -->
+<div id="toastNotification" class="toast-notification"></div>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <span>💰</span>
+                <h2>ExpenseFlow</h2>
+            </div>
+
+            <nav>
+                <a href="#" class="nav-link active">📊 Dashboard</a>
+                <a href="#transactions" class="nav-link">💳 Transactions</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <p>Personal Finance Manager</p>
+            </div>
+
+        </aside>
+
+
+        <!-- Main Dashboard -->
+        <main class="main-content">
+
+            <!-- Header -->
+            <header class="topbar">
+
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Welcome back! Here's your financial overview.</p>
+                </div>
+
+                <button id="addTransactionBtn" class="add-btn">
+                    + Add Transaction
+                </button>
+
+                <button id="themeToggleBtn" class="add-btn">
+                    ☀️ Light Mode
+                </button>
+
+            </header>
+
+
+            <!-- Summary Cards -->
+            <section class="summary-cards">
+
+                <div class="card balance-card">
+                    <p>Total Balance</p>
+                    <h2 id="totalBalance">₹0.00</h2>
+                    <span>Available Balance</span>
+                </div>
+
+                <div class="card income-card">
+                    <p>Total Income</p>
+                    <h2 id="totalIncome">₹0.00</h2>
+                    <span>Money Received</span>
+                </div>
+
+                <div class="card expense-card">
+                    <p>Total Expense</p>
+                    <h2 id="totalExpense">₹0.00</h2>
+                    <span>Money Spent</span>
+                </div>
+
+            </section>
+
+<!-- Budget Planner -->
+<section class="budget-section">
+
+    <div class="section-header">
+        <div>
+            <h2>Monthly Budget Planner</h2>
+            <p>Manage your monthly spending limit.</p>
+        </div>
+    </div>
+
+    <div class="budget-card">
+
+        <label for="monthlyBudget">Set Monthly Budget (₹)</label>
+
+        <div class="budget-input-group">
+            <input
+                type="number"
+                id="monthlyBudget"
+                placeholder="Enter your budget"
+                min="1"
+            >
+
+            <button id="saveBudgetBtn" class="add-btn">
+                Save Budget
+            </button>
+        </div>
+
+        <div class="budget-details">
+            <div>
+                <p>Monthly Budget</p>
+                <h3 id="budgetAmount">₹0.00</h3>
+            </div>
+
+            <div>
+                <p>Total Spent</p>
+                <h3 id="budgetSpent">₹0.00</h3>
+            </div>
+
+            <div>
+                <p>Remaining</p>
+                <h3 id="budgetRemaining">₹0.00</h3>
+            </div>
+        </div>
+
+        <div class="budget-progress">
+            <div id="budgetProgressBar"></div>
+        </div>
+
+        <p id="budgetMessage">Set your monthly budget to get started.</p>
+
+    </div>
+
+</section>
+            
+            <!-- Charts -->
+
+            <!-- Monthly Report -->
+<section class="monthly-report">
+
+    <div class="section-header">
+        <div>
+            <h2>Monthly Report</h2>
+            <p>Check your monthly financial summary.</p>
+        </div>
+
+        <input type="month" id="reportMonth">
+    </div>
+
+    <div class="summary-cards">
+
+        <div class="card income-card">
+            <p>Monthly Income</p>
+            <h2 id="reportIncome">₹0.00</h2>
+        </div>
+
+        <div class="card expense-card">
+            <p>Monthly Expense</p>
+            <h2 id="reportExpense">₹0.00</h2>
+        </div>
+
+        <div class="card balance-card">
+            <p>Monthly Savings</p>
+            <h2 id="reportSavings">₹0.00</h2>
+        </div>
+
+    </div>
+
+</section>
+            
+            <section class="charts-section">
+
+                <div class="chart-card">
+                    <h3>Income vs Expense</h3>
+                    <canvas id="incomeExpenseChart"></canvas>
+                </div>
+
+                <div class="chart-card">
+                    <h3>Expense by Category</h3>
+                    <canvas id="categoryChart"></canvas>
+                </div>
+
+            </section>
+
+
+            <!-- Transactions Table -->
+            <section class="transactions-section" id="transactions">
+
+                <div class="section-header">
+
+                    <div>
+                        <h2>Recent Transactions</h2>
+                        <p>Manage your income and expenses.</p>
+                    </div>
+
+                </div>
+
+                <div class="transaction-filters">
+
+    <input
+        type="text"
+        id="searchTransaction"
+        placeholder="🔍 Search transaction..."
+    >
+
+    <select id="filterType">
+        <option value="all">All Types</option>
+        <option value="income">Income</option>
+        <option value="expense">Expense</option>
+    </select>
+
+    <select id="filterCategory">
+        <option value="all">All Categories</option>
+        <option value="Salary">Salary</option>
+        <option value="Food">Food</option>
+        <option value="Shopping">Shopping</option>
+        <option value="Transport">Transport</option>
+        <option value="Bills">Bills</option>
+        <option value="Entertainment">Entertainment</option>
+        <option value="Education">Education</option>
+        <option value="Health">Health</option>
+        <option value="Other">Other</option>
+    </select>
+
+</div>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Category</th>
+                                <th>Date</th>
+                                <th>Type</th>
+                                <th>Amount</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="transactionList">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- Transaction Modal -->
+    <div class="modal" id="transactionModal">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h2 id="modalTitle">Add Transaction</h2>
+
+                <button type="button" id="closeModal">×</button>
+
+            </div>
+
+
+            <form id="transactionForm">
+
+                <label for="title">Transaction Title</label>
+
+                <input
+                    type="text"
+                    id="title"
+                    placeholder="Example: Shopping"
+                    required
+                >
+
+
+                <label for="amount">Amount (₹)</label>
+
+                <input
+                    type="number"
+                    id="amount"
+                    placeholder="Enter amount"
+                    min="0.01"
+                    step="0.01"
+                    required
+                >
+
+
+                <label for="type">Transaction Type</label>
+
+                <select id="type" required>
+
+                    <option value="">Select Type</option>
+                    <option value="income">Income</option>
+                    <option value="expense">Expense</option>
+
+                </select>
+
+
+                <label for="category">Category</label>
+
+                <select id="category" required>
+
+                    <option value="">Select Category</option>
+                    <option value="Salary">Salary</option>
+                    <option value="Food">Food</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Transport">Transport</option>
+                    <option value="Bills">Bills</option>
+                    <option value="Entertainment">Entertainment</option>
+                    <option value="Education">Education</option>
+                    <option value="Health">Health</option>
+                    <option value="Other">Other</option>
+
+                </select>
+
+
+                <label for="date">Date</label>
+
+                <input
+                    type="date"
+                    id="date"
+                    required
+                >
+
+
+                <button type="submit" class="save-btn">
+                    Save Transaction
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- JavaScript -->
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>
